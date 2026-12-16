@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة الحقوق العمالية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f6f3;--card:#fff;--tx:#17231c;--mu:#64736a;--pr:#0f5c3e;--pr2:#e3f1ea;--bd:#d9e1db;--ac:#b8892b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--card:#18211c;--tx:#e8efea;--mu:#97a69c;--pr:#4fb98b;--pr2:#1d3328;--bd:#2a382f;--ac:#d9aa4a}}
+:root[data-theme="dark"]{--bg:#101613;--card:#18211c;--tx:#e8efea;--mu:#97a69c;--pr:#4fb98b;--pr2:#1d3328;--bd:#2a382f;--ac:#d9aa4a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tajawal,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+header{background:var(--pr);color:#fff;padding:22px 16px 18px;text-align:center}
+header h1{margin:0;font-size:1.5rem}header p{margin:4px 0 0;opacity:.85;font-size:.85rem}
+.tabs{display:flex;gap:6px;justify-content:center;padding:12px 8px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:5}
+.tabs button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 18px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 12px 90px}
+.pg{display:none}.pg.on{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:900px){.pg.on{grid-template-columns:1fr 340px;align-items:start}}
+details{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:13px 16px;font-weight:700;color:var(--pr);list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::after{content:"+";font-size:1.3rem;color:var(--mu)}details[open] summary::after{content:"−"}
+.in{padding:0 16px 16px}
+.cl{font:inherit;font-size:.82rem;margin-top:14px;border:1px solid #b3261e;background:none;color:#b3261e;border-radius:8px;padding:5px 14px;cursor:pointer}
+.cl:hover{background:#b3261e;color:#fff}
+.pr:disabled{opacity:.6;cursor:wait}
+.lk{display:block;margin-top:8px;color:var(--pr);font-size:.85rem}
+.rep{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111;direction:rtl;font-family:Tajawal,"Segoe UI",Tahoma,Arial,sans-serif}
+.rb{padding:14px 20px;background:#fff}.rb h1{font-size:24px;margin:0;color:#0f5c3e}.rb.hd{border-bottom:3px solid #b8892b}.rb.hd p{margin:4px 0 0;color:#555;font-size:13px}
+.rb h2{font-size:17px;margin:0 0 6px;color:#0f5c3e;border-bottom:1px solid #d9e1db;padding-bottom:4px}
+.rb table{width:100%;border-collapse:collapse;font-size:14px}.rb td{padding:5px 8px;border-bottom:1px solid #eee}.rb td:last-child{font-weight:700;text-align:left}
+.rb .sh td{background:#e3f1ea;font-weight:500;font-size:13px;text-align:right}.rb .tt td{font-size:17px;color:#8a6414;border-top:2px solid #b8892b}
+.rb .nt{font-size:12px;color:#555;margin:0 0 6px}.rb ul{padding-right:18px;margin:0}.rb li{font-size:14px;margin:5px 0}
+@media print{body.printing>*:not(.rep){display:none!important}body.printing .rep{position:static;width:auto}.rb{break-inside:avoid}}
+.hint{font-size:.8rem;color:var(--mu);margin:0 0 10px}
+.gh{font-weight:500;margin:12px 0 6px;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mu);gap:3px}
+input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:9px 10px;width:100%;min-width:0}
+input:focus{outline:2px solid var(--pr);border-color:transparent}
+.o{display:flex;justify-content:space-between;gap:8px;background:var(--pr2);border-radius:9px;padding:8px 12px;margin-top:8px;font-size:.9rem}
+.o b{color:var(--pr)}
+aside{position:sticky;top:64px;display:grid;gap:10px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px}
+.box h3{margin:0 0 8px;font-size:1rem;color:var(--pr)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--bd);font-size:.9rem}
+.tot{display:flex;justify-content:space-between;margin-top:10px;font-weight:700;font-size:1.1rem;color:var(--ac)}
+.empty{color:var(--mu);font-size:.85rem}
+.j{padding:9px 0;border-bottom:1px dashed var(--bd);font-size:.88rem}
+.j button,.pr{font:inherit;font-size:.78rem;margin-top:5px;border:1px solid var(--pr);background:none;color:var(--pr);border-radius:8px;padding:3px 12px;cursor:pointer}
+.bar{position:fixed;bottom:0;left:0;right:0;background:var(--pr);color:#fff;display:flex;justify-content:space-between;padding:10px 18px calc(10px + env(safe-area-inset-bottom,0px));font-weight:700;z-index:9}
+.ab{display:none}.ab.on{display:block}.ab p{margin:.3rem 0}.ab h4{margin:14px 0 2px;color:var(--pr)}
+@media print{.tabs,.bar,.pr,.j button{display:none}details>*{display:block}header{background:none;color:#000}}
+</style>
+</head>
+<body>
+<header><h1>⚖️ حاسبة الحقوق العمالية</h1><p>على نظام العمل السعودي — الإصدار الثالث</p></header>
+<nav class="tabs" id="tabs"></nav>
+<div class="wrap" id="app"></div>
+<div class="bar"><span>الإجمالي</span><span id="barv">0.00 ريال</span></div>
+<script>
+const S=[
+{t:'بيانات الطرفين',g:[{f:[['n1','اسم المدعي','text'],['n2','اسم المدعى عليها','text']]}]},
+{t:'بيانات الأجر',h:'تُحسب الأجور المتأخرة على الأجر بعد خصم التأمينات، فإذا لم يكن هناك خصم فتُحسب على الأجر الإجمالي. وبقية الحقوق تُحسب على الإجمالي.',g:[{f:[['basic','الأساسي'],['allow','البدلات'],['net','بعد خصم التأمينات (اختياري)']],o:[['tot','الأجر الإجمالي']]}]},
+{t:'الأجور المتأخرة',g:[{h:'الطريقة الأولى: بإدخال المدة',f:[['wm','عدد الأشهر'],['wd','عدد الأيام']]},{h:'الطريقة الثانية: بإدخال التواريخ',f:[['wf','من تاريخ','date'],['wt','إلى تاريخ','date']],o:[['wdur','المدة']]},{o:[['wres','إجمالي الأجور المتأخرة']]}]},
+{t:'أجر الإجازة',h:'المادة (111): تُحسب على الأجر الإجمالي. يُجمع الناتجان أدناه.',g:[{h:'إدخال عدد أيام الإجازة المستحقة',f:[['ld','عدد الأيام']],o:[['l1','الاستحقاق']]},{h:'استخراج أيام الإجازة في مدة الخدمة',f:[['lf','من تاريخ','date'],['lt','إلى تاريخ','date'],['l5','أيام الإجازة في أول 5 سنوات'],['l6','أيام الإجازة بعد 5 سنوات']],o:[['ldur','مدة الخدمة'],['ldays','عدد أيام الإجازة المستحقة'],['l2','أجر هذه الأيام']]},{o:[['ltot','إجمالي أجر الإجازة']]}]},
+{t:'مكافأة نهاية الخدمة',h:'المادتان (84) و(85) من نظام العمل',g:[{f:[['sf','تاريخ بداية العمل','date'],['st','تاريخ نهاية العمل','date']],o:[['sdur','مدة الخدمة'],['full','المكافأة كاملة'],['resig','المكافأة عند الاستقالة']]}]},
+{t:'أجر العمل الإضافي',h:'المادة (107): أجر الساعة الفعلي مضافاً إليه 50% من الأجر الأساسي',g:[{f:[['oh','ساعات اليوم الفعلية'],['od','عدد الأيام'],['ohrs','عدد الساعات']],o:[['ores','الاستحقاق']]}]},
+{t:'التعويض عن الإنهاء غير المشروع — عقد محدد المدة',h:'المادة (77): أجر المدة المتبقية من العقد على ألا يقل عن أجر شهرين',g:[{f:[['ff','بداية المدة المتبقية','date'],['ft','نهاية المدة المتبقية','date']],o:[['fdur','المدة المتبقية'],['fres','مبلغ التعويض']]}]},
+{t:'التعويض عن الإنهاء غير المشروع — عقد غير محدد المدة',h:'المادة (77): أجر خمسة عشر يوماً عن كل سنة خدمة على ألا يقل عن أجر شهرين',g:[{f:[['uf','بداية الخدمة','date'],['ut','نهاية الخدمة','date']],o:[['udur','مدة الخدمة'],['ures','مبلغ التعويض']]}]},
+{t:'حاسبات إضافية',g:[{h:'متوسط مبالغ آخر 12 شهراً (للعمولات) — المادة (96)',avg:1,o:[['aavg','متوسط المبالغ']]},{h:'استخراج مبلغ من نسبة مئوية (مثل بدل السكن 20%)',f:[['pa','المبلغ'],['pp','النسبة %']],o:[['pres','النتيجة']]}]}
+];
+const DEF={l5:21,l6:30,oh:8,pp:100};
+const r2=v=>Math.round((v+Number.EPSILON)*100)/100;
+const fm=v=>r2(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ريال';
+function dd(a,b){if(!a||!b)return null;const s=new Date(a+'T00:00:00Z'),e=new Date(b+'T00:00:00Z');e.setUTCDate(e.getUTCDate()+1);if(e<s)return null;
+const y1=s.getUTCFullYear(),m1=s.getUTCMonth(),d1=s.getUTCDate(),y2=e.getUTCFullYear(),m2=e.getUTCMonth(),d2=e.getUTCDate();
+const tm=(y2-y1)*12+m2-m1-(d2<d1?1:0);const md=d2>=d1?d2-d1:new Date(Date.UTC(y2,m2,0)).getUTCDate()-d1+d2;
+return{y:Math.floor(tm/12),m:tm%12,d:md,days:(e-s)/864e5}}
+const ds=D=>D?`${D.y} سنة و${D.m} شهر و${D.d} يوم`:'—';
+function calc(v){
+const n=k=>parseFloat(v[k])||0,o={};
+const B=n('basic'),T=B+n('allow'),W=n('net')>0?n('net'):T;
+o.tot=fm(T);
+const Dw=dd(v.wf,v.wt);o.wdur=ds(Dw);
+const wres=n('wm')*W+W/30*n('wd')+(Dw?Dw.y*12*W+W*Dw.m+W/30*Dw.d:0);o.wres=fm(wres);
+const l1=T/30*n('ld');o.l1=fm(l1);
+const L=dd(v.lf,v.lt);o.ldur=ds(L);let ld=0;
+if(L){const u=L.days/365,a=n('l5'),b=n('l6');ld=(u>5?(L.y-5)*b+L.m*(b/12)+L.d*(b/356):0)+(u>5?5*a:L.y*a+L.m*(a/12)+L.d*(a/365))}
+const l2=T/30*ld;o.ldays=r2(ld)+' يوم';o.l2=fm(l2);const leave=l1+l2;o.ltot=fm(leave);
+const S_=dd(v.sf,v.st);o.sdur=ds(S_);let full=0,u=0;
+if(S_){u=S_.days/365;full=(u>5?T/2*5:S_.y*T/2+S_.m/12*T/2+S_.d/365*T/2)+(u>5?(S_.y-5)*T+S_.m/12*T+S_.d/365*T:0)}
+const resig=u<2?0:u<=5?full/3:u<10?full/3*2:full;o.full=fm(full);o.resig=fm(resig);
+const oh=n('oh')||8;const ot=(T/30/oh+B/30/oh/2)*n('ohrs')+(T/30+B/30/2)*n('od');o.ores=fm(ot);
+const F=dd(v.ff,v.ft);o.fdur=ds(F);const fres=F?Math.max(2*T,F.y*T*12+F.m*T+T/30*F.d):0;o.fres=fm(fres);
+const U=dd(v.uf,v.ut);o.udur=ds(U);const ures=U?Math.max(2*T,U.y*T/2+U.m/12*T/2+U.d/365*T/2):0;o.ures=fm(ures);
+const av=Array.from({length:12},(_,i)=>n('a'+(i+1)));o.aavg=fm(av.every(x=>x>0)?av.reduce((a,b)=>a+b,0)/12:0);
+o.pres=fm(n('pa')/100*n('pp'));
+const comp=r2(fres)+r2(ures);
+const items=[['الأجور المتأخرة',r2(wres),'الأجور المتأخرة','وقدرها'],['أجر الإجازة',r2(leave),'أجر الإجازة','وقدرها'],['مكافأة نهاية الخدمة كاملة (م84)',r2(full),'مكافأة نهاية الخدمة','وقدرها'],['أجر العمل الإضافي',r2(ot),'أجر العمل الإضافي','وقدره'],['التعويض عن الإنهاء غير المشروع',r2(comp),'التعويض عن الفصل غير المشروع','وقدره']].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+const jt=items.map(x=>`إلزام المدعى عليها بأن تسلم للمدعي ${x[2]} ${x[3]} (${x[1]}) ريال.`);
+if(r2(resig)>0)jt.push(`إلزام المدعى عليها بأن تسلم للمدعي مكافأة نهاية الخدمة (عند الاستقالة) وقدرها (${r2(resig)}) ريال.`);
+if(T>=1)jt.push('إلزام المدعى عليها بأن تسلم للمدعي شهادة الخدمة استنادا للمادة (64) من نظام العمل');
+return{o,items,jt,resig:r2(resig),total:items.reduce((a,x)=>a+x[1],0)}}
+async function mkpdf(p,btn){
+const t0=btn.textContent;let msg=t0,box;btn.disabled=true;btn.textContent='جارٍ تجهيز الملف…';
+try{
+
+const v={};p.querySelectorAll('[data-k]').forEach(e=>v[e.dataset.k]=e.value);const r=calc(v);
+const money=k=>/^(basic|allow|net|pa|a\d+)$/.test(k);
+const val=(k,x,t)=>t=='date'?x:money(k)?fm(parseFloat(x)||0):k=='pp'?x+'%':x;
+const has=k=>v[k]!==''&&v[k]!=null;
+const blocks=[`<div class="rb hd"><h1>تقرير حساب الحقوق العمالية</h1><p>تاريخ الإصدار: ${new Date().toLocaleDateString('en-GB')} — على نظام العمل السعودي</p></div>`];
+S.forEach(s=>{
+const fs=g=>g.avg?Array.from({length:12},(_,j)=>['a'+(j+1),'شهر '+(j+1)]):(g.f||[]);
+if(!s.g.some(g=>fs(g).some(([k])=>has(k)&&!(k in DEF&&v[k]==DEF[k]))))return;
+let rows='';
+s.g.forEach(g=>{const f=fs(g).filter(([k])=>has(k));const o=g.o||[];if(!f.length&&!o.length)return;
+if(g.h)rows+=`<tr class="sh"><td colspan="2">${g.h}</td></tr>`;
+f.forEach(([k,l,t])=>rows+=`<tr><td>${l}</td><td>${val(k,v[k],t)}</td></tr>`);
+o.forEach(([k,l])=>rows+=`<tr><td>${l}</td><td>${r.o[k]}</td></tr>`)});
+blocks.push(`<div class="rb"><h2>${s.t}</h2>${s.h?`<p class="nt">${s.h}</p>`:''}<table>${rows}</table></div>`)});
+blocks.push(r.items.length?`<div class="rb"><h2>الحقوق المستحقة</h2><table>${r.items.map(x=>`<tr><td>${x[0]}</td><td>${fm(x[1])}</td></tr>`).join('')}<tr class="tt"><td>المبلغ الإجمالي</td><td>${fm(r.total)}</td></tr></table>${r.resig>0?`<p class="nt">مكافأة نهاية الخدمة عند الاستقالة (بديلة عن الكاملة وغير داخلة في الإجمالي): ${fm(r.resig)}</p>`:''}</div>`:'<div class="rb"><h2>الحقوق المستحقة</h2><p class="nt">لا توجد حقوق محسوبة.</p></div>');
+if(r.jt.length)blocks.push(`<div class="rb"><h2>نص الأحكام</h2><p class="nt">يجب كتابة الأرقام بالأحرف استنادا لقرار مجلس القضاء الأعلى رقم 130 وتاريخ 1/8/1400هـ.</p><ul>${r.jt.map(t=>`<li>${t}</li>`).join('')}</ul></div>`);
+box=document.createElement('div');box.className='rep';box.innerHTML=blocks.join('');document.body.appendChild(box);
+if(document.fonts)await document.fonts.ready;
+document.body.classList.add('printing');await new Promise(r=>setTimeout(r,250));window.print();document.body.classList.remove('printing');msg=t0;
+}catch(e){msg=e&&e.code=='declined'?t0:'تعذّر إنشاء الملف'}
+finally{if(box)box.remove();btn.disabled=false;btn.textContent=msg;if(msg!=t0)setTimeout(()=>btn.textContent=t0,2500)}}
+function build(i){
+const fld=([k,l,t])=>{t=t||'number';return `<label>${l}<input data-k="${k}" ${t=='number'?' type="text" inputmode="decimal" autocomplete="off" data-n="1"':' type="'+t+'"'} value="${DEF[k]??''}"></label>`};
+let h='<div>'+S.map((s,si)=>{
+const gs=s.g.map(g=>{let f=g.f;if(g.avg)f=Array.from({length:12},(_,j)=>['a'+(j+1),'شهر '+(j+1)]);
+return (g.h?`<div class="gh">${g.h}</div>`:'')+(f?`<div class="grid">${f.map(fld).join('')}</div>`:'')+(g.o||[]).map(([k,l])=>`<div class="o"><span>${l}</span><b data-o="${k}">—</b></div>`).join('')}).join('');
+return `<details${si<4?' open':''}><summary>${s.t}</summary><div class="in">${s.h?`<p class="hint">${s.h}</p>`:''}${gs}<button class="cl" data-clr="1">🗑️ مسح بيانات هذه النافذة</button></div></details>`}).join('')+'</div>';
+h+=`<aside><div class="box"><h3>الحقوق المستحقة</h3><div class="sm"></div></div><div class="box"><h3>نص الأحكام</h3><p class="hint">يجب كتابة الأرقام بالأحرف استنادا لقرار مجلس القضاء الأعلى رقم 130 وتاريخ 1/8/1400هـ.</p><div class="jj"></div></div><button class="pr" data-pdf>🖨️ طباعة</button></aside>`;
+const p=document.createElement('section');p.className='pg';p.id='p'+i;p.innerHTML=h;
+const up=()=>{const v={};p.querySelectorAll('[data-k]').forEach(e=>v[e.dataset.k]=e.value);const r=calc(v);
+p.querySelectorAll('[data-o]').forEach(e=>e.textContent=r.o[e.dataset.o]);
+p.querySelector('.sm').innerHTML=(r.items.length?r.items.map(x=>`<div class="row"><span>${x[0]}</span><b>${fm(x[1])}</b></div>`).join('')+`<div class="tot"><span>المبلغ الإجمالي</span><span>${fm(r.total)}</span></div>`:'<div class="empty">أدخل البيانات لتظهر الحقوق المستحقة</div>');
+p.querySelector('.jj').innerHTML=r.jt.length?r.jt.map((t,j)=>`<div class="j">${t}<br><button data-c="${j}">نسخ</button></div>`).join(''):'<div class="empty">سيظهر نص الحكم هنا</div>';
+p.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(r.jt[b.dataset.c]);b.textContent='تم النسخ ✓'}catch(e){b.textContent='تعذّر النسخ'}setTimeout(()=>b.textContent='نسخ',1500)});
+p._t=r.total;if(p.classList.contains('on'))document.getElementById('barv').textContent=fm(r.total)};
+p.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.n){let x=el.value.replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,d=>d.charCodeAt(0)-0x6F0).replace(/[\u066B,\u060C]/g,'.').replace(/[^0-9.]/g,'');const i=x.indexOf('.');if(i>=0)x=x.slice(0,i+1)+x.slice(i+1).replace(/\./g,'');if(x!==el.value)el.value=x}});
+p.addEventListener('input',up);p._up=up;
+p.querySelectorAll('[data-clr]').forEach(b=>b.onclick=()=>{b.closest('details').querySelectorAll('[data-k]').forEach(e=>e.value=DEF[e.dataset.k]??'');up()});
+const pb=p.querySelector('[data-pdf]');pb.textContent='📄 حفظ التقرير PDF بكافة التفاصيل';const t1=pb.textContent,rs=()=>{pb._keep=false;pb.textContent=t1;pb.onclick=()=>mkpdf(p,pb)};rs();p.addEventListener('input',()=>{if(pb._keep)rs()});
+up();return p}
+const app=document.getElementById('app'),tabs=document.getElementById('tabs');
+const about=document.createElement('section');about.className='ab';about.id='pa';
+about.innerHTML=`<div class="box"><h3>حول الحاسبة</h3><p>تحسب هذه الحاسبة الحقوق المالية المنصوص عليها في نظام العمل السعودي. أدخل التواريخ بالميلادي فقط.</p>
+<h4>الأجور المتأخرة</h4><p>تُحسب على الأجر بعد خصم التأمينات إذا كان العامل سعودياً، وعلى الأجر الإجمالي للأجنبي (لا استقطاع لديه). ويمكن حسابها بإدخال عدد الأشهر والأيام، أو بإدخال تاريخ بداية الاستحقاق ونهايته.</p>
+<h4>أجر الإجازة</h4><p>يستحق العامل أجر الإجازة التي لم يتمتع بها بعد انتهاء العلاقة العمالية، وتُحسب على الأجر الإجمالي (المادة 111). أدخل عدد الأيام المستحقة فيظهر المبلغ.</p>
+<h4>مكافأة نهاية الخدمة</h4><p>تُحسب على الأجر الإجمالي بإدخال تاريخ بداية العمل ونهايته، وتظهر كاملة أو عند الاستقالة (المادتان 84 و85)، وتتيح إدخال الهللات في الأجر.</p>
+<h4>أجر العمل الإضافي</h4><p>أجر الساعة الفعلي مضافاً إليه 50% من الأجر الأساسي. أدخل ساعات العمل الفعلية وعدد الأيام والساعات الإضافية (المادة 107).</p>
+<h4>التعويض عن الإنهاء غير المشروع</h4><p>عقد محدد المدة: أجر المدة المتبقية على ألا يقل عن أجر شهرين. عقد غير محدد المدة: أجر خمسة عشر يوماً عن كل سنة خدمة على ألا يقل عن أجر شهرين (المادة 77).</p>
+<h4>حاسبات إضافية</h4><p>استخراج عدد أيام الإجازة في فترة الخدمة؛ متوسط مبالغ آخر سنة للعمولات (المادة 96)؛ واستخراج مبلغ من نسبة مئوية.</p>
+<h4>نص الأحكام</h4><p>بعد تعبئة الحقوق يظهر نص الحكم جاهزاً للنسخ، ويجب كتابة الأرقام بالأحرف استنادا لقرار مجلس القضاء الأعلى بهيئته العامة رقم 130 وتاريخ 1/8/1400هـ والمبلغ بتعميم وزارة العدل رقم 12/123/ت وتاريخ 18/9/1440هـ.</p>
+</div>`;
+const pages=[1].map(build);pages.forEach(p=>app.appendChild(p));app.appendChild(about);
+const names=['الحاسبة','حول الحاسبة'],els=[...pages,about];
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{els.forEach((e,j)=>e.classList.toggle('on',i==j));[...tabs.children].forEach((x,j)=>x.classList.toggle('on',i==j));document.querySelector('.bar').style.display=i==1?'none':'flex';if(i<1)document.getElementById('barv').textContent=fm(pages[i]._t||0);scrollTo(0,0)};tabs.appendChild(b)});
+tabs.children[0].click();
+</script>
+</body>
+</html>
