@@ -92,7 +92,7 @@ const L=dd(v.lf,v.lt);o.ldur=ds(L);let ld=0;
 if(L){const u=L.days/365,a=n('l5'),b=n('l6');ld=(u>5?(L.y-5)*b+L.m*(b/12)+L.d*(b/356):0)+(u>5?5*a:L.y*a+L.m*(a/12)+L.d*(a/365))}
 const l2=T/30*ld;o.ldays=r2(ld)+' يوم';o.l2=fm(l2);const leave=l1+l2;o.ltot=fm(leave);
 const S_=dd(v.sf,v.st);o.sdur=ds(S_);let full=0,u=0;
-if(S_){u=S_.days/365;full=(u>5?T/2*5:S_.y*T/2+S_.m/12*T/2+S_.d/365*T/2)+(u>5?(S_.y-5)*T+S_.m/12*T+S_.d/365*T:0)}
+if(S_){u=S_.days/365;full=(u>5?T/2*5:S_.y*T/2+S_.m/12*T/2+S_.d/360*T/2)+(u>5?(S_.y-5)*T+S_.m/12*T+S_.d/360*T:0)}
 const resig=u<2?0:u<=5?full/3:u<10?full/3*2:full;o.full=fm(full);o.resig=fm(resig);
 const oh=n('oh')||8;const ot=(T/30/oh+B/30/oh/2)*n('ohrs')+(T/30+B/30/2)*n('od');o.ores=fm(ot);
 const F=dd(v.ff,v.ft);o.fdur=ds(F);const fres=F?Math.max(2*T,F.y*T*12+F.m*T+T/30*F.d):0;o.fres=fm(fres);
