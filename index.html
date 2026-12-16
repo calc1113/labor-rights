@@ -89,7 +89,7 @@ const Dw=dd(v.wf,v.wt);o.wdur=ds(Dw);
 const wres=n('wm')*W+W/30*n('wd')+(Dw?Dw.y*12*W+W*Dw.m+W/30*Dw.d:0);o.wres=fm(wres);
 const l1=T/30*n('ld');o.l1=fm(l1);
 const L=dd(v.lf,v.lt);o.ldur=ds(L);let ld=0;
-if(L){const u=L.days/365,a=n('l5'),b=n('l6');ld=(u>5?(L.y-5)*b+L.m*(b/12)+L.d*(b/356):0)+(u>5?5*a:L.y*a+L.m*(a/12)+L.d*(a/365))}
+if(L){const u=L.days/365,a=n('l5'),b=n('l6');ld=(u>5?(L.y-5)*b+L.m*(b/12)+L.d*(b/365):0)+(u>5?5*a:L.y*a+L.m*(a/12)+L.d*(a/365))}
 const l2=T/30*ld;o.ldays=r2(ld)+' يوم';o.l2=fm(l2);const leave=l1+l2;o.ltot=fm(leave);
 const S_=dd(v.sf,v.st);o.sdur=ds(S_);let full=0,u=0;
 if(S_){u=S_.days/365;full=(u>5?T/2*5:S_.y*T/2+S_.m/12*T/2+S_.d/360*T/2)+(u>5?(S_.y-5)*T+S_.m/12*T+S_.d/360*T:0)}
